@@ -6,4 +6,6 @@ def add(a: int, b: int) -> int:
 
 
 def mean(values: list[float]) -> float:
+    if not values:
+        return 0.0
     return sum(values) / len(values)
