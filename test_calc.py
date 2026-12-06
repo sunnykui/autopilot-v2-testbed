@@ -26,6 +26,15 @@ class CalcTest(unittest.TestCase):
         self.assertEqual(median([-1e308, -1.6e308]), -1.3e308)
         self.assertEqual(median([-1.7e308, 1.7e308]), 0.0)
 
+    def test_median_even_with_infinity(self) -> None:
+        inf = float("inf")
+        self.assertEqual(median([-inf, -1.0]), -inf)
+        self.assertEqual(median([-inf, 0.0]), -inf)
+        self.assertEqual(median([-inf, 5.0]), -inf)
+        self.assertEqual(median([1.0, inf]), inf)
+        self.assertEqual(median([0.0, inf]), inf)
+        self.assertEqual(median([-1.0, inf]), inf)
+
     def test_median_empty(self) -> None:
         self.assertEqual(median([]), 0.0)
 

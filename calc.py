@@ -1,5 +1,7 @@
 """A tiny module for exercising the autopilot end to end."""
 
+import math
+
 
 def add(a: int, b: int) -> int:
     return a + b
@@ -21,6 +23,9 @@ def median(values: list[float]) -> float:
     lo, hi = ordered[mid - 1], ordered[mid]
     if lo == hi:
         return float(lo)
+    if math.isinf(lo) or math.isinf(hi):
+        # An infinite endpoint dominates; hi - lo would be inf and give NaN.
+        return float(lo + hi)
     if lo >= 0 or hi <= 0:
         # Same sign: hi - lo cannot overflow, and neither can the result.
         return float(lo + (hi - lo) / 2)
