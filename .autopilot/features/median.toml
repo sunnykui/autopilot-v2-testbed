@@ -1,0 +1,4 @@
+name = "median"
+paths = ["calc.py", "app.py"]
+dev = "e2e/test_median.py"
+prod = { template = "http_expect", path = "/median?xs=5,1,3", status = 200, contains = "3.0" }

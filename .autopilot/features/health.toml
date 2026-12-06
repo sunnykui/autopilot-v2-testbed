@@ -1,0 +1,6 @@
+# Baseline smoke: run before every promotion, whatever the change.
+name = "health"
+baseline = true
+paths = ["app.py"]
+dev = "e2e/test_health.py"
+prod = { template = "http_expect", path = "/health", status = 200, contains = "ok" }

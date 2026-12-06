@@ -1,0 +1,4 @@
+name = "mean"
+paths = ["calc.py", "app.py"]
+dev = "e2e/test_mean.py"
+prod = { template = "http_expect", path = "/mean?xs=2,4,9", status = 200, contains = "5.0" }
