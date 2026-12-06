@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from calc import add, mean, median
+from calc import add, maximum, mean, median
 
 
 class CalcTest(unittest.TestCase):
@@ -60,6 +60,20 @@ class CalcTest(unittest.TestCase):
 
     def test_median_empty(self) -> None:
         self.assertEqual(median([]), 0.0)
+
+    def test_maximum(self) -> None:
+        self.assertEqual(maximum([1.0, 5.0, 3.0]), 5.0)
+
+    def test_maximum_negative(self) -> None:
+        self.assertEqual(maximum([-4.0, -2.0, -9.0]), -2.0)
+
+    def test_maximum_returns_float(self) -> None:
+        result = maximum([1, 5, 3])
+        self.assertEqual(result, 5.0)
+        self.assertIsInstance(result, float)
+
+    def test_maximum_empty(self) -> None:
+        self.assertEqual(maximum([]), 0.0)
 
 
 if __name__ == "__main__":
