@@ -17,7 +17,7 @@ def mean(values: list[float]) -> float:
 def median(values: list[float]) -> float:
     if not values:
         return 0.0
-    if any(math.isnan(v) for v in values):
+    if any(v != v for v in values):  # NaN check without float conversion
         # NaN is unordered, so sorting would make the result order-dependent.
         return math.nan
     ordered = sorted(values)
@@ -27,7 +27,7 @@ def median(values: list[float]) -> float:
     lo, hi = ordered[mid - 1], ordered[mid]
     if lo == hi:
         return float(lo)
-    if math.isinf(lo) or math.isinf(hi):
+    if abs(lo) == math.inf or abs(hi) == math.inf:
         # An infinite endpoint dominates; hi - lo would be inf and give NaN.
         return float(lo + hi)
     # Exact rational arithmetic: no overflow and a single correct rounding.

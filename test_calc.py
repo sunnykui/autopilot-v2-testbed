@@ -48,6 +48,11 @@ class CalcTest(unittest.TestCase):
         for values in ([n, 1.0, 2.0], [1.0, n, 2.0], [1.0, 2.0, n], [n, 1.0]):
             self.assertTrue(math.isnan(median(values)), values)
 
+    def test_median_huge_integers(self) -> None:
+        self.assertEqual(median([-(10**400), 10**400]), 0.0)
+        self.assertEqual(median([10**400, 1, -(10**400)]), 1.0)
+        self.assertEqual(median([1, 2]), 1.5)
+
     def test_median_empty(self) -> None:
         self.assertEqual(median([]), 0.0)
 
