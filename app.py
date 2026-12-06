@@ -4,7 +4,6 @@ Environment: PORT (default 8000), APP_DIGEST (the artifact being served), APP_DB
 schema_migrations table lists the migrations applied by hand).
 """
 
-raise SystemExit("drill: this version does not start")
 import json
 import os
 import sqlite3
