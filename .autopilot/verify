@@ -1,0 +1,7 @@
+# Main flow of the testbed: import the module and use it the way a caller would.
+python3 - <<'PY'
+from calc import add, mean
+assert add(2, 3) == 5
+assert mean([2.0, 4.0]) == 3.0
+print("verify: ok")
+PY
