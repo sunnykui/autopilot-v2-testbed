@@ -35,6 +35,11 @@ class CalcTest(unittest.TestCase):
         self.assertEqual(median([1.0, inf]), inf)
         self.assertEqual(median([0.0, inf]), inf)
         self.assertEqual(median([-1.0, inf]), inf)
+        self.assertEqual(median([10**400, inf]), inf)
+        self.assertEqual(median([-inf, -(10**400)]), -inf)
+        self.assertEqual(median([-inf, 10**400]), -inf)
+        self.assertEqual(median([-(10**400), inf]), inf)
+        self.assertTrue(math.isnan(median([-inf, inf])))
 
     def test_median_even_is_correctly_rounded(self) -> None:
         self.assertEqual(

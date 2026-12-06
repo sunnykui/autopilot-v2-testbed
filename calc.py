@@ -28,7 +28,10 @@ def median(values: list[float]) -> float:
     if lo == hi:
         return float(lo)
     if abs(lo) == math.inf or abs(hi) == math.inf:
-        # An infinite endpoint dominates; hi - lo would be inf and give NaN.
-        return float(lo + hi)
+        # An infinite endpoint dominates. Avoid lo + hi: it would convert a
+        # finite out-of-range integer to float and raise OverflowError.
+        if lo == -math.inf and hi == math.inf:
+            return math.nan
+        return -math.inf if lo == -math.inf else math.inf
     # Exact rational arithmetic: no overflow and a single correct rounding.
     return float((Fraction(lo) + Fraction(hi)) / 2)
