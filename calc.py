@@ -18,4 +18,11 @@ def median(values: list[float]) -> float:
     mid = len(ordered) // 2
     if len(ordered) % 2:
         return float(ordered[mid])
-    return (ordered[mid - 1] + ordered[mid]) / 2
+    lo, hi = ordered[mid - 1], ordered[mid]
+    if lo == hi:
+        return float(lo)
+    if lo >= 0 or hi <= 0:
+        # Same sign: hi - lo cannot overflow, and neither can the result.
+        return float(lo + (hi - lo) / 2)
+    # Opposite signs: lo + hi cannot overflow.
+    return float((lo + hi) / 2)

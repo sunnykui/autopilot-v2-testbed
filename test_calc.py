@@ -19,6 +19,13 @@ class CalcTest(unittest.TestCase):
     def test_median_even(self) -> None:
         self.assertEqual(median([4.0, 1.0, 3.0, 2.0]), 2.5)
 
+    def test_median_even_large_values_do_not_overflow(self) -> None:
+        self.assertEqual(median([1e308, 1e308]), 1e308)
+        self.assertEqual(median([-1e308, -1e308]), -1e308)
+        self.assertEqual(median([1e308, 1.6e308]), 1.3e308)
+        self.assertEqual(median([-1e308, -1.6e308]), -1.3e308)
+        self.assertEqual(median([-1.7e308, 1.7e308]), 0.0)
+
     def test_median_empty(self) -> None:
         self.assertEqual(median([]), 0.0)
 
