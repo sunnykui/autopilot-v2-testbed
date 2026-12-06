@@ -35,3 +35,9 @@ def median(values: list[float]) -> float:
         return -math.inf if lo == -math.inf else math.inf
     # Exact rational arithmetic: no overflow and a single correct rounding.
     return float((Fraction(lo) + Fraction(hi)) / 2)
+
+
+def maximum(values: list[float]) -> float:
+    if not values:
+        return 0.0
+    return float(max(values))

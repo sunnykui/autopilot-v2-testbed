@@ -10,7 +10,7 @@ import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
-from calc import mean, median
+from calc import maximum, mean, median
 
 
 def _numbers(query: dict[str, list[str]]) -> list[float]:
@@ -42,6 +42,8 @@ class Handler(BaseHTTPRequestHandler):
                 body = {"mean": mean(_numbers(query))}
             elif url.path == "/median":
                 body = {"median": median(_numbers(query))}
+            elif url.path == "/max":
+                body = {"max": maximum(_numbers(query))}
             else:
                 self._send(404, {"error": "not found"})
                 return
