@@ -5,6 +5,7 @@ from fractions import Fraction
 
 
 def add(a: int, b: int) -> int:
+    """The sum of two integers."""
     return a + b
 
 
