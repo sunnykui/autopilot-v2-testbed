@@ -10,6 +10,7 @@ import sqlite3
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
+from greet import greeting
 from calc import maximum, mean, median
 
 
@@ -38,6 +39,8 @@ class Handler(BaseHTTPRequestHandler):
                 body = {"digest": os.environ.get("APP_DIGEST", "")}
             elif url.path == "/migrations":
                 body = {"applied": _migrations()}
+            elif url.path == "/greet":
+                body = {"greeting": greeting(query.get("name", [""])[0])}
             elif url.path == "/mean":
                 body = {"mean": mean(_numbers(query))}
             elif url.path == "/median":

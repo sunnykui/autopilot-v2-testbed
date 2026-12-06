@@ -1,0 +1,5 @@
+# Dev only checks that the page answers; production checks the words the customer sees.
+name = "greet"
+paths = ["greet.py"]
+dev = "e2e/test_greet.py"
+prod = { template = "http_expect", path = "/greet?name=ana", status = 200, contains = "hello, ana" }
