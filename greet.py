@@ -2,4 +2,4 @@
 
 
 def greeting(name: str) -> str:
-    return f"hi, {name or 'there'}"
+    return f"hello, {name or 'there'}"
