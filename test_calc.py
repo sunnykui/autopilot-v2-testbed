@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from calc import add, maximum, mean, median
+from calc import add, maximum, mean, median, minimum
 
 
 class CalcTest(unittest.TestCase):
@@ -74,6 +74,21 @@ class CalcTest(unittest.TestCase):
 
     def test_maximum_empty(self) -> None:
         self.assertEqual(maximum([]), 0.0)
+
+    def test_minimum(self) -> None:
+        self.assertEqual(minimum([3.0, 1.0, 5.0]), 1.0)
+
+    def test_minimum_negative(self) -> None:
+        self.assertEqual(minimum([-4.0, -2.0, -9.0]), -9.0)
+
+    def test_minimum_returns_float(self) -> None:
+        result = minimum([3, 1, 5])
+        self.assertEqual(result, 1.0)
+        self.assertIsInstance(result, float)
+
+    def test_minimum_empty_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            minimum([])
 
 
 if __name__ == "__main__":

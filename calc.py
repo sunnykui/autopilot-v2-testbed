@@ -42,3 +42,9 @@ def maximum(values: list[float]) -> float:
     if not values:
         return 0.0
     return float(max(values))
+
+
+def minimum(values: list[float]) -> float:
+    if not values:
+        raise ValueError("minimum of an empty list")
+    return float(min(values))

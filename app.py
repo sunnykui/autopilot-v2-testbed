@@ -11,7 +11,7 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from urllib.parse import parse_qs, urlparse
 
 from greet import greeting
-from calc import maximum, mean, median
+from calc import maximum, mean, median, minimum
 
 
 def _numbers(query: dict[str, list[str]]) -> list[float]:
@@ -60,6 +60,8 @@ class Handler(BaseHTTPRequestHandler):
                 body = {"median": median(_numbers(query))}
             elif url.path == "/max":
                 body = {"max": maximum(_numbers(query))}
+            elif url.path == "/min":
+                body = {"min": minimum(_numbers(query))}
             else:
                 self._send(404, {"error": "not found"})
                 return

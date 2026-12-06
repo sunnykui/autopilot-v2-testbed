@@ -1,6 +1,7 @@
 import json
 import threading
 import unittest
+import urllib.error
 import urllib.request
 from http.server import ThreadingHTTPServer
 
@@ -29,6 +30,18 @@ class MaxEndpointTest(unittest.TestCase):
 
     def test_max_empty(self) -> None:
         self.assertEqual(self.get("/max?xs="), (200, {"max": 0.0}))
+
+    def test_min(self) -> None:
+        self.assertEqual(self.get("/min?xs=1,2,3"), (200, {"min": 1.0}))
+
+    def test_min_unordered(self) -> None:
+        self.assertEqual(self.get("/min?xs=3,-2,5"), (200, {"min": -2.0}))
+
+    def test_min_empty_is_bad_request(self) -> None:
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            self.get("/min?xs=")
+        self.assertEqual(caught.exception.code, 400)
+        caught.exception.close()
 
 
 if __name__ == "__main__":
