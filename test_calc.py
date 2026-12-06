@@ -1,3 +1,4 @@
+import math
 import unittest
 
 from calc import add, mean, median
@@ -34,6 +35,18 @@ class CalcTest(unittest.TestCase):
         self.assertEqual(median([1.0, inf]), inf)
         self.assertEqual(median([0.0, inf]), inf)
         self.assertEqual(median([-1.0, inf]), inf)
+
+    def test_median_even_is_correctly_rounded(self) -> None:
+        self.assertEqual(
+            median([0.9999999999999999, 2.0000000000000004]), 1.5000000000000002
+        )
+        self.assertEqual(median([5e-324, 1e-323]), 1e-323)
+        self.assertEqual(median([-5e-324, -1e-323]), -1e-323)
+
+    def test_median_nan_is_order_independent(self) -> None:
+        n = float("nan")
+        for values in ([n, 1.0, 2.0], [1.0, n, 2.0], [1.0, 2.0, n], [n, 1.0]):
+            self.assertTrue(math.isnan(median(values)), values)
 
     def test_median_empty(self) -> None:
         self.assertEqual(median([]), 0.0)

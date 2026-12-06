@@ -1,6 +1,7 @@
 """A tiny module for exercising the autopilot end to end."""
 
 import math
+from fractions import Fraction
 
 
 def add(a: int, b: int) -> int:
@@ -16,6 +17,9 @@ def mean(values: list[float]) -> float:
 def median(values: list[float]) -> float:
     if not values:
         return 0.0
+    if any(math.isnan(v) for v in values):
+        # NaN is unordered, so sorting would make the result order-dependent.
+        return math.nan
     ordered = sorted(values)
     mid = len(ordered) // 2
     if len(ordered) % 2:
@@ -26,8 +30,5 @@ def median(values: list[float]) -> float:
     if math.isinf(lo) or math.isinf(hi):
         # An infinite endpoint dominates; hi - lo would be inf and give NaN.
         return float(lo + hi)
-    if lo >= 0 or hi <= 0:
-        # Same sign: hi - lo cannot overflow, and neither can the result.
-        return float(lo + (hi - lo) / 2)
-    # Opposite signs: lo + hi cannot overflow.
-    return float((lo + hi) / 2)
+    # Exact rational arithmetic: no overflow and a single correct rounding.
+    return float((Fraction(lo) + Fraction(hi)) / 2)
