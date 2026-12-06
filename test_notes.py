@@ -12,6 +12,7 @@ from unittest import mock
 from app import Handler, _notes_count
 
 MIGRATION = Path(__file__).parent / "migrations" / "0001_notes.sql"
+DROP_EMPTY = Path(__file__).parent / "migrations" / "0002_drop_empty_notes.sql"
 
 
 class NotesCountTest(unittest.TestCase):
@@ -43,6 +44,14 @@ class NotesCountTest(unittest.TestCase):
 
     def test_counts_notes(self) -> None:
         self.migrate(["a", "b", "c"])
+        self.assertEqual(_notes_count(), 3)
+
+    def test_drop_empty_notes_migration(self) -> None:
+        self.migrate(["a", "", " ", "   ", " b ", "c"])
+        self.assertEqual(_notes_count(), 6)
+        with sqlite3.connect(self.db) as db:
+            db.executescript(DROP_EMPTY.read_text())
+        db.close()
         self.assertEqual(_notes_count(), 3)
 
     def test_endpoint(self) -> None:
