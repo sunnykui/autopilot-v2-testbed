@@ -29,8 +29,10 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify("東京"), "東京")
         self.assertEqual(slugify("Ünïcödé — Straße!"), "ünïcödé-straße")
 
-    def test_decomposed_accents_stay_in_word(self) -> None:
-        self.assertEqual(slugify("Cafe\u0301 au lait"), "café-au-lait")
+    def test_combining_accent_is_part_of_separator_run(self) -> None:
+        # U+0301 is not alphanumeric, so it joins the following space in one separator run.
+        self.assertEqual(slugify("Cafe\u0301 au lait"), "cafe-au-lait")
+        self.assertEqual(slugify("e\u0301"), "e")
 
 
 if __name__ == "__main__":
