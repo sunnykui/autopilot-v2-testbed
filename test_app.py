@@ -43,6 +43,15 @@ class MaxEndpointTest(unittest.TestCase):
         self.assertEqual(caught.exception.code, 400)
         caught.exception.close()
 
+    def test_range(self) -> None:
+        self.assertEqual(self.get("/range?xs=1,2,5"), (200, {"range": 4.0}))
+
+    def test_range_empty_is_bad_request(self) -> None:
+        with self.assertRaises(urllib.error.HTTPError) as caught:
+            self.get("/range?xs=")
+        self.assertEqual(caught.exception.code, 400)
+        caught.exception.close()
+
 
 if __name__ == "__main__":
     unittest.main()

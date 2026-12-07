@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from calc import add, maximum, mean, median, minimum
+from calc import add, maximum, mean, median, minimum, spread
 
 
 class CalcTest(unittest.TestCase):
@@ -89,6 +89,24 @@ class CalcTest(unittest.TestCase):
     def test_minimum_empty_raises(self) -> None:
         with self.assertRaises(ValueError):
             minimum([])
+
+    def test_spread(self) -> None:
+        self.assertEqual(spread([1.0, 2.0, 5.0]), 4.0)
+
+    def test_spread_unordered_negative(self) -> None:
+        self.assertEqual(spread([3.0, -2.0, 5.0]), 7.0)
+
+    def test_spread_single(self) -> None:
+        self.assertEqual(spread([4.0]), 0.0)
+
+    def test_spread_returns_float(self) -> None:
+        result = spread([1, 2, 5])
+        self.assertEqual(result, 4.0)
+        self.assertIsInstance(result, float)
+
+    def test_spread_empty_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            spread([])
 
 
 if __name__ == "__main__":
