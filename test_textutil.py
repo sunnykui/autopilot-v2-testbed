@@ -23,6 +23,15 @@ class SlugifyTest(unittest.TestCase):
         self.assertEqual(slugify(""), "")
         self.assertEqual(slugify("!!! ???"), "")
 
+    def test_keeps_unicode_letters_and_digits(self) -> None:
+        self.assertEqual(slugify("Café au lait"), "café-au-lait")
+        self.assertEqual(slugify("Room ٢"), "room-٢")
+        self.assertEqual(slugify("東京"), "東京")
+        self.assertEqual(slugify("Ünïcödé — Straße!"), "ünïcödé-straße")
+
+    def test_decomposed_accents_stay_in_word(self) -> None:
+        self.assertEqual(slugify("Cafe\u0301 au lait"), "café-au-lait")
+
 
 if __name__ == "__main__":
     unittest.main()
