@@ -17,6 +17,10 @@ class WordCountTest(unittest.TestCase):
     def test_unicode_letters(self) -> None:
         self.assertEqual(word_count("Café CAFÉ straße"), {"café": 2, "straße": 1})
 
+    def test_non_decimal_numbers_split_words(self) -> None:
+        self.assertEqual(word_count("Area 20 m²"), {"area": 1, "m": 1})
+        self.assertEqual(word_count("½ cup Ⅻ x³y ٣"), {"cup": 1, "x": 1, "y": 1})
+
 
 if __name__ == "__main__":
     unittest.main()
