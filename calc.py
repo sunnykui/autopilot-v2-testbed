@@ -48,3 +48,9 @@ def minimum(values: list[float]) -> float:
     if not values:
         raise ValueError("minimum of an empty list")
     return float(min(values))
+
+
+def spread(values: list[float]) -> float:
+    if not values:
+        raise ValueError("spread of an empty list")
+    return float(max(values) - min(values))
