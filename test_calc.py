@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from calc import add, maximum, mean, median, minimum, spread
+from calc import add, clamp, maximum, mean, median, minimum, spread
 
 
 class CalcTest(unittest.TestCase):
@@ -107,6 +107,20 @@ class CalcTest(unittest.TestCase):
     def test_spread_empty_raises(self) -> None:
         with self.assertRaises(ValueError):
             spread([])
+
+    def test_clamp_below_inside_above(self) -> None:
+        self.assertEqual(clamp(-5, 0, 10), 0)
+        self.assertEqual(clamp(5, 0, 10), 5)
+        self.assertEqual(clamp(15, 0, 10), 10)
+
+    def test_clamp_equal_bounds(self) -> None:
+        self.assertEqual(clamp(1, 3, 3), 3)
+        self.assertEqual(clamp(3, 3, 3), 3)
+        self.assertEqual(clamp(7, 3, 3), 3)
+
+    def test_clamp_inverted_bounds_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            clamp(5, 10, 0)
 
 
 if __name__ == "__main__":

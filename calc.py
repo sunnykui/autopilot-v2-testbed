@@ -54,3 +54,13 @@ def spread(values: list[float]) -> float:
     if not values:
         raise ValueError("spread of an empty list")
     return float(max(values) - min(values))
+
+
+def clamp(value: float, low: float, high: float) -> float:
+    if low > high:
+        raise ValueError("clamp requires low <= high")
+    if value < low:
+        return low
+    if value > high:
+        return high
+    return value
