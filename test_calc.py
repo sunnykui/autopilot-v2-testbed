@@ -1,7 +1,7 @@
 import math
 import unittest
 
-from calc import add, clamp, maximum, mean, median, minimum, spread
+from calc import add, clamp, maximum, mean, median, minimum, sign, spread
 
 
 class CalcTest(unittest.TestCase):
@@ -121,6 +121,25 @@ class CalcTest(unittest.TestCase):
     def test_clamp_inverted_bounds_raises(self) -> None:
         with self.assertRaises(ValueError):
             clamp(5, 10, 0)
+
+    def test_sign_negative(self) -> None:
+        self.assertEqual(sign(-5), -1)
+        self.assertEqual(sign(-0.5), -1)
+        self.assertEqual(sign(-(10**400)), -1)
+
+    def test_sign_zero(self) -> None:
+        self.assertEqual(sign(0), 0)
+        self.assertEqual(sign(0.0), 0)
+        self.assertEqual(sign(-0.0), 0)
+
+    def test_sign_positive(self) -> None:
+        self.assertEqual(sign(5), 1)
+        self.assertEqual(sign(0.5), 1)
+        self.assertEqual(sign(10**400), 1)
+
+    def test_sign_nan_raises(self) -> None:
+        with self.assertRaises(ValueError):
+            sign(float("nan"))
 
 
 if __name__ == "__main__":

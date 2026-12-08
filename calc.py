@@ -64,3 +64,14 @@ def clamp(value: float, low: float, high: float) -> float:
     if value > high:
         return high
     return value
+
+
+def sign(x: float) -> int:
+    """-1 for negative numbers, 0 for zero, 1 for positive numbers."""
+    if x != x:
+        raise ValueError("sign of NaN is undefined")
+    if x < 0:
+        return -1
+    if x > 0:
+        return 1
+    return 0
